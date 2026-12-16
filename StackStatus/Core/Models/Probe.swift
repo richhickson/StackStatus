@@ -65,13 +65,18 @@ struct ProbeResult: Hashable, Sendable {
     /// Seconds. Nil when the probe failed before a measurement was possible.
     var latency: TimeInterval?
     var detail: String?
+    /// True when the system refused to send the probe at all, which on macOS 15
+    /// and later means the app lacks Local Network permission. Distinct from a
+    /// target that was reached and did not answer.
+    var blocked: Bool
     var checkedAt: Date
 
-    init(spec: ProbeSpec, ok: Bool, latency: TimeInterval? = nil, detail: String? = nil, checkedAt: Date = Date()) {
+    init(spec: ProbeSpec, ok: Bool, latency: TimeInterval? = nil, detail: String? = nil, blocked: Bool = false, checkedAt: Date = Date()) {
         self.spec = spec
         self.ok = ok
         self.latency = latency
         self.detail = detail
+        self.blocked = blocked
         self.checkedAt = checkedAt
     }
 }
