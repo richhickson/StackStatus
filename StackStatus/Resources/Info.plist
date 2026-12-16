@@ -33,6 +33,8 @@
 	</dict>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright 2026 Rich Hickson, Helpfully IT. MIT licence.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>StackStatus checks that your router answers so it can tell a problem on your network from a vendor outage.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

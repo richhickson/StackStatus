@@ -42,6 +42,7 @@ targets:
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         NSHumanReadableCopyright: "Copyright 2026 Rich Hickson, Helpfully IT. MIT licence."
         NSPrincipalClass: NSApplication
+        NSLocalNetworkUsageDescription: "StackStatus checks that your router answers so it can tell a problem on your network from a vendor outage."
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
     entitlements:

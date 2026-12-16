@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- The Local Network usage description listed under 0.2.0 was missing from
+  that build. `Info.plist` is generated from `project.yml`, and the key had
+  only been added to the generated file. It is now in the right place, so the
+  permission prompt explains what the gateway check is for.
+
 ## 0.2.0
 
 - Opt in update checks (off by default) against the GitHub releases API, and
