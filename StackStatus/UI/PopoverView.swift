@@ -188,8 +188,8 @@ struct BaselineItem: View {
     var body: some View {
         HStack(spacing: 4) {
             if let result {
-                Image(systemName: result.ok ? "checkmark.circle.fill" : "xmark.circle.fill")
-                    .foregroundStyle(result.ok ? Color.green : Color.red)
+                Image(systemName: result.ok ? "checkmark.circle.fill" : (result.blocked ? "exclamationmark.triangle.fill" : "xmark.circle.fill"))
+                    .foregroundStyle(result.ok ? Color.green : (result.blocked ? Color.orange : Color.red))
                     .font(.system(size: 11))
             } else {
                 Image(systemName: "circle.dotted")

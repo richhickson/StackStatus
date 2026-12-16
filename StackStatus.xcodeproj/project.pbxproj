@@ -63,6 +63,7 @@
 		C6BFE2CC3D846AFCFEC31FDA /* incidentio_feed.atom in Resources */ = {isa = PBXBuildFile; fileRef = 812FAF155459D0A56D87C401 /* incidentio_feed.atom */; };
 		C8732AA56E778583ADE6204C /* VendorTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D55AE31E4B2E708DE4CAD74A /* VendorTracker.swift */; };
 		CD05EB97DD711C7BBFBDB278 /* incidentio_v1_summary_maintenance.json in Resources */ = {isa = PBXBuildFile; fileRef = 47B0B3EACF3DE62AFF1385C8 /* incidentio_v1_summary_maintenance.json */; };
+		CED047854BA3E9C9F6C59598 /* BaselineProberTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 986A08CB174788F4009608DB /* BaselineProberTests.swift */; };
 		CF758E733E87BF2A30544B7E /* Probes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AE106E49648F435DD8075F1 /* Probes.swift */; };
 		D39CCB4574A6A68DF9AE6557 /* PollSchedulerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 804CAAA8B12FBDD5A35F9F53 /* PollSchedulerTests.swift */; };
 		D421BD4DF69ECA845AA9E488 /* statuspage_unresolved_major.json in Resources */ = {isa = PBXBuildFile; fileRef = 83FDADCD730AD12647F0DBB3 /* statuspage_unresolved_major.json */; };
@@ -140,6 +141,7 @@
 		8F449D85C0129945C7A93E9B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		911D7F245496018836038572 /* incidentio_v2_status.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = incidentio_v2_status.json; sourceTree = "<group>"; };
 		94DCF8FBD038CD207B2F6B0D /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
+		986A08CB174788F4009608DB /* BaselineProberTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaselineProberTests.swift; sourceTree = "<group>"; };
 		990407EBECA2B030082E7521 /* HeadlessRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadlessRunner.swift; sourceTree = "<group>"; };
 		9D1F2AB7EB8672DECD7BEB2C /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItem.swift; sourceTree = "<group>"; };
 		A381BDEFF95962304DF53BF5 /* Incident.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Incident.swift; sourceTree = "<group>"; };
@@ -269,6 +271,7 @@
 		795974FAEFACFDF0CBA8230A /* StackStatusTests */ = {
 			isa = PBXGroup;
 			children = (
+				986A08CB174788F4009608DB /* BaselineProberTests.swift */,
 				2C15AA8C21C5344BECFD0114 /* DateParsingTests.swift */,
 				20DAB5896879DEC28DF016B0 /* FeedAdapterTests.swift */,
 				C56E69187762AE9463C6CAFA /* IncidentIOAdapterTests.swift */,
@@ -573,6 +576,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CED047854BA3E9C9F6C59598 /* BaselineProberTests.swift in Sources */,
 				C417ED61DD7458842DEC912C /* DateParsingTests.swift in Sources */,
 				F71E38AAF1FF1EFEFBA0E4C8 /* FeedAdapterTests.swift in Sources */,
 				200E79713355FF1F8B8A1C37 /* IncidentIOAdapterTests.swift in Sources */,
@@ -710,6 +714,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -726,6 +731,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

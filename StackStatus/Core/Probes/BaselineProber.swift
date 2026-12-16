@@ -16,7 +16,20 @@ struct BaselineProber: BaselineProbing {
         async let gateway = Self.probeGateway()
         async let dns = DNSProbe.run(host: dnsHost, resolver: nil, spec: .dns(host: dnsHost, resolver: nil), timeout: ProbeRunner.timeout)
         async let internet = HTTPSHeadProbe.run(url: internetURL, spec: .httpsHead(url: internetURL), http: http)
-        return BaselineResult(gateway: await gateway, dns: await dns, internet: await internet, checkedAt: Date())
+        let internetResult = await internet
+        return BaselineResult(gateway: Self.interpret(gateway: await gateway, internet: internetResult), dns: await dns, internet: internetResult, checkedAt: Date())
+    }
+
+    static let localNetworkDeniedDetail = "macOS is blocking StackStatus from reaching your router. Allow StackStatus under System Settings, Privacy & Security, Local Network."
+
+    /// A gateway probe the kernel refused to send while the internet probe
+    /// succeeded is not a network fault. It is the Local Network privacy
+    /// setting, so say so instead of showing a red cross with no explanation.
+    static func interpret(gateway: ProbeResult, internet: ProbeResult) -> ProbeResult {
+        guard gateway.blocked, internet.ok else { return gateway }
+        var adjusted = gateway
+        adjusted.detail = localNetworkDeniedDetail
+        return adjusted
     }
 
     /// TCP to the default gateway. Routers rarely listen on port 80 for the

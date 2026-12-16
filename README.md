@@ -27,6 +27,12 @@ Every vendor row combines three signals:
   default gateway, DNS resolution of a known good name, and an HTTPS request
   to a known good page.
 
+On macOS 15 and later the gateway check needs the Local Network permission.
+The app asks for it on first launch. If you decline, the gateway row shows an
+orange warning with the reason in its tooltip, and the verdict falls back to
+the DNS and internet checks alone. Grant it later under System Settings,
+Privacy & Security, Local Network.
+
 The combination gives the verdict:
 
 | Vendor feed | Vendor probe | Baseline | Verdict shown |
@@ -207,6 +213,9 @@ StackStatus.app/Contents/MacOS/StackStatus --once
 - No cookies, no URL cache, no analytics, no crash reporting, no update pings.
 - No account. Your vendor list is a JSON file on your disk and nowhere else.
 - App Sandbox is on with only the outgoing network entitlement.
+- The Local Network permission is used for exactly one thing: a TCP connect to
+  your default gateway so the app can tell your router from the wider internet.
+  No discovery, no Bonjour, nothing else on your LAN is touched.
 
 Vendor status APIs are public but undocumented and may change without notice.
 When one does, the vendor shows as unknown rather than as down, and a fix is a

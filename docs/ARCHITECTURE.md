@@ -238,7 +238,26 @@ same location from the app's point of view. Preferences live in the standard
   `curl`. `NSAllowsLocalNetworking` is set in Info.plist so the app can talk
   to it over plain HTTP on 127.0.0.1.
 
-### 2.7 Debounce and notifications
+### 2.7 Local Network permission
+
+macOS 15 and later gate every connection to a private address behind the
+Local Network privacy setting. Without permission the kernel returns
+`ENETDOWN` (error 50, "Network is down") before any packet leaves, which is
+indistinguishable from a dead interface unless you look at the other probes.
+Two consequences shaped the gateway check:
+
+- `Info.plist` carries `NSLocalNetworkUsageDescription` so the system shows
+  a prompt on first launch instead of silently denying.
+- `TCPProbe` reports `ENETDOWN` as a `blocked` outcome rather than a generic
+  failure. `BaselineProber.interpret` turns a blocked gateway alongside a
+  working internet probe into a result whose detail names the setting, and
+  the popover draws it as an orange warning instead of a red cross.
+
+Only the gateway probe can hit this: vendor probes and DNS go to public
+addresses. Running the binary from Terminal hides the issue because the
+Terminal's own permission applies, so test with `open` or Finder.
+
+### 2.8 Debounce and notifications
 
 `VendorTracker` confirms a new state after two consecutive polls, except
 `majorOutage` which is confirmed immediately. `unknown` never confirms, never

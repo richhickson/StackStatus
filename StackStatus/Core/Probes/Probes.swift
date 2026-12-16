@@ -45,11 +45,18 @@ enum TCPProbe {
         case connected(TimeInterval)
         case refused(TimeInterval)
         case failed(String)
+        /// ENETDOWN from the kernel before any packet left. On macOS 15 and
+        /// later this is how a Local Network privacy denial surfaces.
+        case blocked
         case timedOut
     }
 
     static func run(host: String, port: Int, spec: ProbeSpec, timeout: TimeInterval, refusedCountsAsUp: Bool) async -> ProbeResult {
         let outcome = await connect(host: host, port: port, timeout: timeout)
+        return result(for: outcome, spec: spec, refusedCountsAsUp: refusedCountsAsUp)
+    }
+
+    static func result(for outcome: Outcome, spec: ProbeSpec, refusedCountsAsUp: Bool) -> ProbeResult {
         switch outcome {
         case .connected(let latency):
             return ProbeResult(spec: spec, ok: true, latency: latency, detail: "Connected")
@@ -57,6 +64,8 @@ enum TCPProbe {
             return ProbeResult(spec: spec, ok: refusedCountsAsUp, latency: latency, detail: "Connection refused")
         case .failed(let message):
             return ProbeResult(spec: spec, ok: false, latency: nil, detail: message)
+        case .blocked:
+            return ProbeResult(spec: spec, ok: false, latency: nil, detail: "Network is down", blocked: true)
         case .timedOut:
             return ProbeResult(spec: spec, ok: false, latency: nil, detail: "Timed out")
         }
@@ -82,13 +91,18 @@ enum TCPProbe {
                     case .failed(let error):
                         if case .posix(let code) = error, code == .ECONNREFUSED {
                             box.resume(.refused(Date().timeIntervalSince(started)))
+                        } else if case .posix(let code) = error, code == .ENETDOWN {
+                            box.resume(.blocked)
                         } else {
                             box.resume(.failed(error.localizedDescription))
                         }
                         connection.cancel()
                     case .waiting(let error):
                         // No route or no network: do not sit here until the timeout.
-                        if case .posix(let code) = error, code == .ENETUNREACH || code == .EHOSTUNREACH || code == .ENETDOWN {
+                        if case .posix(let code) = error, code == .ENETDOWN {
+                            box.resume(.blocked)
+                            connection.cancel()
+                        } else if case .posix(let code) = error, code == .ENETUNREACH || code == .EHOSTUNREACH {
                             box.resume(.failed(error.localizedDescription))
                             connection.cancel()
                         }

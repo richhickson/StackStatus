@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Fixed: the gateway baseline check always showed red on macOS 15 and later
+  because the app never asked for the Local Network permission. The app now
+  requests it on first launch, and a denied permission is drawn as an orange
+  warning with the reason in its tooltip instead of a red cross.
+
 ## 0.1.0
 
 First release.
