@@ -1,6 +1,6 @@
 cask "stackstatus" do
-  version "0.1.0"
-  sha256 "705b7ca78fc203696406b82a1652e65519588fc632d1072cf4da05783cd7d103"
+  version "0.2.0"
+  sha256 "62f266970d955877d0097474d17e512d696c19ca7aa59f1c99b07ad22599df3b"
 
   url "https://github.com/richhickson/StackStatus/releases/download/v#{version}/StackStatus.zip"
   name "StackStatus"
