@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Opt in update checks (off by default) against the GitHub releases API, and
   a one click "Update and relaunch" that verifies the Developer ID signature
